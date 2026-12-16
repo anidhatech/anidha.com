@@ -6,6 +6,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import * as C from './content.mjs';
+import { bootScript } from './seasons.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'site');
@@ -37,6 +38,9 @@ const minCss = css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').replace
 const js = read(path.join(SRC, 'scripts/site.js'));
 write('assets/site.css', minCss);
 write('assets/site.js', js);
+const seasonalJs = read(path.join(SRC, 'scripts/seasonal.js'));
+write('assets/seasonal.js', seasonalJs);
+const seasonBoot = bootScript(hash(seasonalJs));
 for (const f of walk(path.join(SRC, 'assets'))) {
   const rel = path.relative(path.join(SRC, 'assets'), f);
   if (rel === 'favicon.ico') { write('favicon.ico', fs.readFileSync(f)); continue; }
@@ -110,7 +114,7 @@ for (const page of pages) {
     fullTitle: page.path === '/' ? page.title : `${page.title} | Anidha Tech Solutions`,
     ogTitle: page.title, ogType: page.layout === 'article' ? 'article' : 'website',
     canonical, ogImage, year: YEAR,
-    cssHash: hash(minCss), jsHash: hash(js),
+    cssHash: hash(minCss), jsHash: hash(js), seasonBoot,
     robots: page.noindex ? '<meta name="robots" content="noindex, follow">' : '',
     jsonld: JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c'),
     servicesMenu: C.servicesMenu(), servicesFooter: C.servicesFooter(),

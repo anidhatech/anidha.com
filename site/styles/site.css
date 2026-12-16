@@ -558,6 +558,107 @@ dialog.cert-dialog::backdrop { background: rgba(15, 23, 42, 0.7); }
 .mega .mega-oracle a { border-left: 3px solid #f97316; background: #fff7ed; }
 
 
+/* ---------- Seasonal themes (html.fest + .s-*, set by the inline date check; see build/seasons.mjs) ---------- */
+.festive-strip { display: none; }
+.fest .festive-strip {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  height: 2.75rem; overflow: hidden; padding: 0 3.5rem;
+  background-repeat: repeat-x; background-position: center;
+}
+.fest .festive-strip::before, .fest .festive-strip::after {
+  content: ""; position: absolute; bottom: 0.1rem; width: 2.5rem; height: 2.5rem;
+  background: no-repeat center / contain;
+}
+.fest .festive-strip::before { left: 0.75rem; }
+.fest .festive-strip::after { right: 0.75rem; }
+.fest-label {
+  position: relative; z-index: 1; padding: 0.2rem 0.8rem; border-radius: 999px;
+  font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em; white-space: nowrap;
+  background: rgba(5, 51, 94, 0.88); color: #fff; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+/* Winter: frost on navy, a falling-snow hero */
+.s-winter .festive-strip {
+  background-image: url(/assets/seasonal/snow-tile.svg), linear-gradient(90deg, #05335e, #0f6cbd 50%, #05335e);
+  background-size: 120px 44px, auto; border-bottom: 2px solid #bae6fd;
+}
+.s-winter .hero, .s-winter .page-hero {
+  background: radial-gradient(ellipse at 85% -10%, #e0f2fe 0%, rgba(224, 242, 254, 0) 55%), linear-gradient(180deg, #f4f9ff 0%, #ffffff 75%);
+}
+
+/* Dhanurmasam: a dawn sky with a rice-flour kolam, conch and tulasi; golden lamps over the winter snow */
+.s-dhanur .festive-strip {
+  background-image: url(/assets/seasonal/kolam-tile.svg), linear-gradient(90deg, #05335e 0%, #33286b 38%, #9a3412 78%, #c2410c 100%);
+  background-size: 96px 44px, auto; border-bottom: 2px solid #f5c542;
+}
+.s-dhanur .festive-strip::before { background-image: url(/assets/seasonal/conch.svg); }
+.s-dhanur .festive-strip::after { background-image: url(/assets/seasonal/tulasi.svg); }
+.s-dhanur .fest-label { background: rgba(5, 51, 94, 0.9); box-shadow: 0 0 0 1px #f5c542; }
+.s-dhanur .hero, .s-dhanur .page-hero {
+  background: radial-gradient(ellipse at 88% -15%, #fef3c7 0%, rgba(254, 243, 199, 0) 55%), radial-gradient(ellipse at 0% 110%, #eef6ff 0%, rgba(238, 246, 255, 0) 50%), #fff;
+}
+/* Vaikunta Ekadashi: the golden gate opens in the middle of the strip */
+.fest-arch { width: 3.4rem; height: 2.4rem; align-self: flex-end; background: url(/assets/seasonal/arch.svg) no-repeat center bottom / contain; filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.7)); }
+.fest-arch + .fest-label { margin-inline: 0.5rem; }
+@media (max-width: 39.99rem) { .fest-arch { display: none; } }
+.s-ekadashi .hero, .s-ekadashi .page-hero {
+  background: radial-gradient(ellipse at 50% -20%, #fde68a 0%, rgba(253, 230, 138, 0) 50%), radial-gradient(ellipse at 88% -15%, #fef3c7 0%, rgba(254, 243, 199, 0) 55%), #fff;
+}
+
+/* Sankranti: a colourful muggu with gobbemmalu, sugarcane and a pongal pot; kites in a warm sky */
+.s-sankranti .festive-strip {
+  background-image: url(/assets/seasonal/muggu-tile.svg), linear-gradient(90deg, #fff7ed, #fef3c7 50%, #ffedd5);
+  background-size: 96px 44px, auto; border-bottom: 2px solid #f97316;
+}
+.s-sankranti .festive-strip::before { background-image: url(/assets/seasonal/sugarcane.svg); }
+.s-sankranti .festive-strip::after { background-image: url(/assets/seasonal/pongal.svg); }
+.s-sankranti .fest-label { background: #9a3412; box-shadow: 0 0 0 1px #fdba74; }
+.s-sankranti .hero, .s-sankranti .page-hero {
+  background: radial-gradient(circle at 100% 0%, #fed7aa 0%, rgba(254, 215, 170, 0) 38%), radial-gradient(ellipse at 0% 110%, #fef9c3 0%, rgba(254, 249, 195, 0) 50%), #fff;
+}
+.s-bhogi-day .hero, .s-bhogi-day .page-hero {
+  background: radial-gradient(ellipse at 50% 120%, #fed7aa 0%, rgba(254, 215, 170, 0) 55%), radial-gradient(circle at 100% 0%, #fde68a 0%, rgba(253, 230, 138, 0) 38%), #fff;
+}
+
+.fest .hero, .fest .page-hero { position: relative; overflow: hidden; }
+.fest .hero > .wrap, .fest .page-hero > .wrap { position: relative; z-index: 1; }
+.season-canvas { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+
+/* Greeting card: bottom corner, never modal, closes itself after seven seconds */
+.season-wish {
+  --wish-accent: #0284c7; --wish-ink: #075985; --wish-bg: #f5fbff; --wish-line: #bae6fd;
+  position: fixed; z-index: 60; right: var(--s3); bottom: var(--s3);
+  width: min(25rem, calc(100vw - 2rem));
+  display: grid; grid-template-columns: 3.25rem 1fr; gap: var(--s2);
+  padding: var(--s3) var(--s3) var(--s3) var(--s2);
+  background: var(--wish-bg); color: var(--ink);
+  border: 1px solid var(--wish-line); border-top: 4px solid var(--wish-accent); border-radius: var(--r-m);
+  box-shadow: 0 14px 34px rgba(5, 51, 94, 0.22);
+  opacity: 0; transform: translateY(1rem); visibility: hidden;
+  transition: opacity 250ms var(--ease), transform 250ms var(--ease), visibility 0s 250ms;
+}
+.s-dhanur .season-wish { --wish-accent: #eab308; --wish-ink: #854d0e; --wish-bg: #fffbeb; --wish-line: #fde68a; }
+.s-sankranti .season-wish { --wish-accent: #f97316; --wish-ink: #9a3412; --wish-bg: #fff7ed; --wish-line: #fed7aa; }
+.season-wish.is-open { opacity: 1; transform: none; visibility: visible; transition: opacity 250ms var(--ease), transform 250ms var(--ease); }
+.wish-icon svg { width: 3.25rem; height: 3.25rem; margin-top: 0.25rem; }
+.wish-kicker { margin: 0; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--wish-ink); }
+.wish-title { font-size: var(--t-xl); font-weight: 700; font-stretch: 80%; color: var(--wish-ink); margin: 0.1rem 2rem 0.35rem 0; line-height: 1.1; }
+.wish-text { font-size: var(--t-s); margin: 0 0 var(--s1); }
+.wish-quote { font-size: var(--t-xs); font-style: italic; color: #3f3a33; border-left: 3px solid var(--wish-accent); padding-left: 0.6rem; margin: 0 0 var(--s1); }
+.wish-link { font-size: var(--t-xs); font-weight: 600; color: var(--wish-ink); }
+.wish-link:hover { color: var(--ink); }
+.wish-close { position: absolute; top: 0.4rem; right: 0.4rem; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; background: none; border: 0; border-radius: var(--r-s); color: var(--wish-ink); cursor: pointer; }
+.wish-close:hover { background: rgba(0, 0, 0, 0.06); }
+.wish-close svg { width: 1.1rem; height: 1.1rem; }
+.wish-timer { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--wish-accent); transform-origin: left; transform: scaleX(1); border-radius: 0 0 var(--r-m) var(--r-m); }
+@media (max-width: 39.99rem) {
+  .season-wish { right: 1rem; left: 1rem; bottom: 1rem; width: auto; }
+  .fest .festive-strip { padding: 0 3.25rem; }
+  .fest .festive-strip::before { left: 0.4rem; } .fest .festive-strip::after { right: 0.4rem; }
+  .fest-label { font-size: 0.75rem; letter-spacing: 0.02em; }
+}
+@media print { .festive-strip, .season-wish, .season-canvas { display: none !important; } }
+
 /* Tables in prose (privacy notice) */
 .table-wrap { overflow-x: auto; margin: 0 0 var(--s2); }
 .prose table { width: 100%; border-collapse: collapse; font-size: var(--t-s); }
